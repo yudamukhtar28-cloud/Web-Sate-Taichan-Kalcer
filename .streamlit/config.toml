@@ -1,0 +1,11 @@
+[theme]
+primaryColor = "#2E7D32"          # Hijau Forest (Tema utama)
+backgroundColor = "#F8FAF8"       # Off-White (Latar belakang aplikasi)
+secondaryBackgroundColor = "#FFFFFF" # Putih Bersih (Latar belakang sidebar dan container/cards)
+textColor = "#1E293B"             # Slate Grey (Warna teks agar kontras dan terbaca)
+font = "sans serif"
+
+[server]
+headless = true
+enableCORS = false
+enableXsrfProtection = false
