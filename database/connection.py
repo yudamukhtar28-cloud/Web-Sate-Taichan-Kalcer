@@ -23,12 +23,27 @@ def get_supabase_client() -> Client:
         supabase_url = os.getenv("SUPABASE_URL")
         supabase_key = os.getenv("SUPABASE_KEY")
 
-    # Validasi ketersediaan credentials
-    if not supabase_url or not supabase_key:
+    # Validasi ketersediaan credentials dan placeholder
+    if not supabase_url or not supabase_key or "your-project-id" in supabase_url:
         raise ValueError(
-            "Supabase credentials tidak ditemukan. "
+            "Supabase credentials tidak ditemukan atau masih berupa placeholder. "
             "Harap atur SUPABASE_URL dan SUPABASE_KEY pada file .env (lokal) "
             "atau pada Streamlit Cloud Secrets (produksi)."
         )
 
     return create_client(supabase_url, supabase_key)
+
+def check_supabase_connection() -> bool:
+    """
+    Memeriksa apakah koneksi ke Supabase aktif dan credentials valid.
+    Mengembalikan True jika terhubung ke Supabase (Production Mode),
+    atau False jika tidak terhubung (Demo Mode).
+    """
+    try:
+        supabase = get_supabase_client()
+        # Lakukan ping ringan dengan query limit 1 ke tabel users atau health check
+        response = supabase.table("users").select("id").limit(1).execute()
+        return True
+    except Exception:
+        return False
+

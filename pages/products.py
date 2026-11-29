@@ -164,13 +164,13 @@ def render_products_page():
     # 1. Tombol Aksi (Kirim parameter list produk agar dialog dapat membaca)
     action_col1, action_col2, action_col3, spacing_col = st.columns([1.2, 1.2, 1.2, 3])
     with action_col1:
-        if st.button("➕ Tambah Produk", use_container_width=True):
+        if st.button("➕ Tambah Produk", type="primary", use_container_width=True):
             add_product_dialog()
     with action_col2:
-        if st.button("✏️ Edit Produk", use_container_width=True):
+        if st.button("✏️ Edit Produk", type="secondary", use_container_width=True):
             edit_product_dialog(products)
     with action_col3:
-        if st.button("🗑️ Hapus Produk", use_container_width=True):
+        if st.button("🗑️ Hapus Produk", type="secondary", use_container_width=True):
             delete_product_dialog(products)
             
     # 2. Form Pencarian & Filter

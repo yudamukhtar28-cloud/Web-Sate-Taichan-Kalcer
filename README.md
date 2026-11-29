@@ -20,21 +20,17 @@ Aplikasi berbasis web modern untuk pengelolaan inventaris bahan baku, pemantauan
   - Unggah foto produk ke Supabase Storage dengan fallback Base64.
   - Preview thumbnail foto produk langsung di data tabel.
   - Filter kategori ("Bahan Baku", "Produk Jadi", "Bumbu", "Pelengkap") dan pencarian produk.
-- **📥 Inbound & Outbound Stock Management**:
-  - Pencatatan stok masuk (Inbound) & pemotongan stok keluar gudang (Outbound).
-  - Validasi stok tidak boleh bernilai negatif atau melebihi stok yang ada.
-  - Log otomatis ke tabel audit trail `stock_log`.
-- **🗑️ Waste Tracker (Bahan Rusak/Terbuang)**:
-  - Pencatatan bahan baku rusak/kedaluwarsa beserta alasan kerusakan.
-  - Pemotongan stok otomatis dan sinkronisasi ke tabel `waste` & `stock_log`.
+- **📑 Unified Stock Log (Inbound, Outbound & Terbuang)**:
+  - Pencatatan seluruh mutasi stok terpusat di fitur Stock Log.
+  - Form dialog terpadu: **Stok Masuk** (Inbound) dan **Stok Keluar** (Outbound).
+  - Pilihan jenis Stok Keluar: **Stock Keluar** (kebutuhan operasional) dan **Terbuang** (bahan rusak, kedaluwarsa, tidak layak).
+  - Validasi otomatis: pemotongan stok otomatis, catatan opsional untuk operasional, catatan/alasan wajib untuk Terbuang.
+  - Audit trail lengkap dengan filter tanggal, jenis transaksi, produk, pencarian teks, dan ekspor CSV.
 - **🎯 Dynamic Production Calculator (Bill of Materials)**:
   - Formulasi resep dinamis berbasis database (`recipes` table).
   - Kalkulasi otomatis kebutuhan bahan baku berdasarkan porsi target produksi.
   - Validasi stok gudang dengan tombol ketersediaan otomatis.
   - Eksekusi produksi atomik: potong bahan baku (Outbound) + tambah produk sate jadi (Inbound) + log transaksi.
-- **📑 Stock Log & CSV Export**:
-  - Audit trail seluruh riwayat stok lengkap dengan filter tanggal, jenis transaksi, produk, dan pencarian.
-  - Fitur unduh/ekspor riwayat stok ke berkas `.csv`.
 
 ---
 
@@ -89,8 +85,7 @@ WEB SATE TAICHAN/
 │   ├── production_calculator.py
 │   ├── products.py
 │   ├── reduce_stock.py
-│   ├── stock_log.py
-│   └── waste.py
+│   └── stock_log.py
 │
 ├── services/                   # Business Logic & Service Layer
 │   ├── auth_service.py

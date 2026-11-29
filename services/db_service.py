@@ -46,16 +46,18 @@ def fetch_stock_logs():
     """
     try:
         supabase = get_supabase_client()
-        response = supabase.table("stock_log").select("*, products(product_name), users(full_name)").execute()
+        response = supabase.table("stock_log").select("*, products(product_name, unit), users(full_name)").execute()
         
         formatted_logs = []
         for row in response.data:
             created_at_local = format_iso_timestamp(row["created_at"])
+            prod_info = row.get("products") or {}
             formatted_logs.append({
                 "id": row["id"],
                 "created_at": created_at_local,
                 "product_id": row["product_id"],
-                "product_name": row["products"]["product_name"] if row.get("products") else "N/A",
+                "product_name": prod_info.get("product_name", "N/A"),
+                "unit": prod_info.get("unit", ""),
                 "activity": row["activity"],
                 "quantity": float(row["quantity"]),
                 "admin": row["users"]["full_name"] if row.get("users") else "Admin",
@@ -157,7 +159,7 @@ def record_waste_db(product_id: str, user_id: str, quantity: float, reason: str,
             "user_id": user_id,
             "activity": "WASTE",
             "quantity": quantity,
-            "note": f"WASTE: {reason.strip()}"
+            "note": reason.strip()
         }
         if date_str:
             log_data["created_at"] = date_str

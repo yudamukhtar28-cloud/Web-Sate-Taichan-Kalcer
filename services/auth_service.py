@@ -68,13 +68,14 @@ def logout() -> None:
     """
     Mengakhiri session admin dan menghapus state terkait.
     """
+    from database.connection import check_supabase_connection
     st.session_state["logged_in"] = False
     st.session_state["user_id"] = None
     st.session_state["username"] = None
     st.session_state["full_name"] = None
     st.session_state["last_activity"] = None
     st.session_state["login_time"] = None
-    st.session_state["is_demo"] = None
+    st.session_state["is_demo"] = not check_supabase_connection()
     # Biarkan session_expired diatur secara manual oleh check_session jika kadaluarsa
 
 def check_session() -> bool:

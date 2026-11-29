@@ -39,33 +39,18 @@ Panduan penggunaan langkah-demi-langkah aplikasi Web Inventory & Management Syst
 
 ---
 
-## 📥 4. Menambah Stok Bahan (Inbound)
+## 📑 4. Mencatat Mutasi Stok (Stock Log)
 
-1. Pilih menu **Tambah Bahan**.
-2. Pilih nama bahan baku yang baru datang/dibeli dari supplier.
-3. Masukkan **Jumlah Tambah Stok** dan pilih **Tanggal Transaksi**.
-4. Isi catatan tambahan (misal: "Pengadaan pasar pagi").
-5. Klik **"Simpan Transaksi Masuk"**. Stok akan otomatis bertambah.
-
----
-
-## 📤 5. Memotong Stok Bahan (Outbound)
-
-1. Pilih menu **Potong Stok**.
-2. Pilih bahan baku yang diambil dari gudang untuk keperluan dapur.
-3. Masukkan **Jumlah Potong Stok** dan pilih **Tanggal Transaksi**.
-4. Isi **Catatan / Keperluan** (wajib diisi, misal: "Produksi 100 porsi").
-5. Klik **"Simpan Transaksi Keluar"**. Sistem akan memastikan stok tidak bernilai negatif.
-
----
-
-## 🗑️ 6. Mencatat Bahan Terbuang (Waste Tracker)
-
-1. Pilih menu **Waste Tracker**.
-2. Pilih bahan baku yang rusak, kedaluwarsa, atau busuk.
-3. Masukkan kuantitas bahan yang terbuang.
-4. Tuliskan **Alasan Rusak / Terbuang** (misal: "Cabai busuk karena lembab").
-5. Klik **"Simpan Data Waste"**. Stok akan otomatis terpotong dan tercatat di riwayat waste.
+Seluruh perubahan stok (Masuk & Keluar) dicatat dalam satu fitur terpadu di menu **Stock Log**:
+1. Pilih menu **Stock Log**.
+2. Klik tombol **`➕ Tambah Transaksi`** di bagian atas halaman.
+3. Pilih jenis transaksi:
+   - **📥 Stok Masuk**: Menambah stok bahan baku dari supplier / pembelian. Catatan opsional.
+   - **📤 Stok Keluar**: Mengurangi stok bahan baku, dengan pilihan:
+     - **📦 Stock Keluar**: Digunakan untuk kebutuhan operasional dapur (catatan opsional).
+     - **🗑️ Terbuang**: Bahan rusak, kedaluwarsa, atau tidak layak digunakan (alasan **wajib diisi**).
+4. Pilih bahan baku, masukkan kuantitas dan tanggal transaksi.
+5. Klik tombol simpan. Stok bahan baku otomatis diperbarui dan dicatat ke riwayat log.
 
 ---
 

@@ -19,7 +19,7 @@ def render_bar_chart(df: pd.DataFrame, x: str, y: str, color: str = None, title:
     fig.update_layout(
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
-        font_family='Outfit',
+        font_family='Plus Jakarta Sans',
         margin=dict(l=0, r=0, t=30, b=0),
         legend=dict(
             orientation="h",
@@ -34,7 +34,7 @@ def render_bar_chart(df: pd.DataFrame, x: str, y: str, color: str = None, title:
             tickangle=-25
         ),
         yaxis=dict(
-            gridcolor='#F1F5F9',
+            gridcolor='#E2E7DF',
             title=None
         )
     )
@@ -57,7 +57,7 @@ def render_line_chart(df: pd.DataFrame, x: str, y: str, color: str = None, title
     fig.update_layout(
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
-        font_family='Outfit',
+        font_family='Plus Jakarta Sans',
         margin=dict(l=0, r=0, t=30, b=0),
         legend=dict(
             orientation="h",
@@ -71,7 +71,7 @@ def render_line_chart(df: pd.DataFrame, x: str, y: str, color: str = None, title
             title=None
         ),
         yaxis=dict(
-            gridcolor='#F1F5F9',
+            gridcolor='#E2E7DF',
             title=None
         )
     )

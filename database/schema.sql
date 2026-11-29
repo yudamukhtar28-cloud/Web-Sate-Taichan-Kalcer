@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS stock_log (
 
 -- Index untuk mempercepat pencarian log berdasarkan produk, user, dan tanggal filter
 CREATE INDEX IF NOT EXISTS idx_stock_log_product ON stock_log(product_id);
+CREATE INDEX IF NOT EXISTS idx_stock_log_user ON stock_log(user_id);
 CREATE INDEX IF NOT EXISTS idx_stock_log_created_at ON stock_log(created_at);
 
 
@@ -94,6 +95,7 @@ CREATE TABLE IF NOT EXISTS waste (
 
 -- Index untuk analisis data waste per produk dan per rentang waktu
 CREATE INDEX IF NOT EXISTS idx_waste_product ON waste(product_id);
+CREATE INDEX IF NOT EXISTS idx_waste_user ON waste(user_id);
 CREATE INDEX IF NOT EXISTS idx_waste_created_at ON waste(created_at);
 
 

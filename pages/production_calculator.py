@@ -116,7 +116,8 @@ def render_production_calculator_page():
                         production_summary.append(f"{skewers_count} tusuk {prod_name}")
                 
                 try:
-                    record_production(ingredient_cuts, finished_additions)
+                    user_id = st.session_state.get("user_id")
+                    record_production(ingredient_cuts, finished_additions, user_id=user_id)
                     summary_text = ", ".join(production_summary)
                     st.success(f"🎉 Sukses mengonfirmasi produksi! Stok bahan baku dipotong dan produk sate jadi ditambahkan: **{summary_text}**.")
                     time.sleep(2.0)

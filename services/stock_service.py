@@ -32,6 +32,7 @@ def add_stock(product_id: str, quantity: float, note: str, user_id: str, date_st
             "created_at": created_at_str,
             "product_id": product_id,
             "product_name": prod["product_name"],
+            "unit": prod.get("unit", ""),
             "activity": "INBOUND",
             "quantity": quantity,
             "admin": st.session_state.get("full_name", "Admin"),
@@ -83,15 +84,15 @@ def add_stock(product_id: str, quantity: float, note: str, user_id: str, date_st
                 raise e
             raise RuntimeError(f"Database error saat menambah stok: {str(e)}")
 
-def reduce_stock(product_id: str, quantity: float, note: str, user_id: str, date_str: str = None) -> float:
+def reduce_stock(product_id: str, quantity: float, note: str = "", user_id: str = None, date_str: str = None) -> float:
     """
-    Mengurangi stok produk dari database (Outbound).
+    Mengurangi stok produk dari database (Outbound untuk kebutuhan operasional).
+    Catatan / keterangan bersifat opsional (default: 'Kebutuhan operasional').
     Mencatat riwayat transaksi ke tabel stock_log.
     """
     if quantity <= 0:
         raise ValueError("Jumlah pemotongan stok harus lebih besar dari 0.")
-    if not note or not isinstance(note, str) or not note.strip():
-        raise ValueError("Catatan / keperluan pemotongan stok wajib diisi.")
+    note_clean = note.strip() if (note and isinstance(note, str) and note.strip()) else "Kebutuhan operasional"
 
     is_demo = st.session_state.get("is_demo", True)
     
@@ -116,10 +117,11 @@ def reduce_stock(product_id: str, quantity: float, note: str, user_id: str, date
             "created_at": created_at_str,
             "product_id": product_id,
             "product_name": prod["product_name"],
+            "unit": prod.get("unit", ""),
             "activity": "OUTBOUND",
             "quantity": quantity,
             "admin": st.session_state.get("full_name", "Admin"),
-            "note": note.strip()
+            "note": note_clean
         }
         st.session_state["stock_logs"].append(new_log)
         return new_stock
@@ -151,7 +153,7 @@ def reduce_stock(product_id: str, quantity: float, note: str, user_id: str, date
                 "user_id": user_id,
                 "activity": "OUTBOUND",
                 "quantity": quantity,
-                "note": note.strip()
+                "note": note_clean
             }
             if date_str:
                 try:
@@ -267,10 +269,11 @@ def record_waste(product_id: str, quantity: float, reason: str, user_id: str = N
             "created_at": created_at_str,
             "product_id": product_id,
             "product_name": prod["product_name"],
+            "unit": prod.get("unit", ""),
             "activity": "WASTE",
             "quantity": quantity,
             "admin": admin_name,
-            "note": f"WASTE: {reason.strip()}"
+            "note": reason.strip()
         }
         st.session_state["stock_logs"].append(new_stock_log)
         
@@ -279,6 +282,7 @@ def record_waste(product_id: str, quantity: float, reason: str, user_id: str = N
             "created_at": created_at_str,
             "product_id": product_id,
             "product_name": prod["product_name"],
+            "unit": prod.get("unit", ""),
             "quantity": quantity,
             "reason": reason.strip(),
             "admin": admin_name
